@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PromptAI - เครื่องมือสร้าง Prompt</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Thai",sans-serif;
+ background:#f4f6fa;
+ color:#172033
+}
+header{
+ background:linear-gradient(135deg,#173b73,#2874c6);
+ color:white;
+ padding:28px 18px;
+}
+header h1{margin:0;font-size:27px}
+header p{margin:7px 0 0;opacity:.9}
+
+.container{
+ max-width:950px;
+ margin:auto;
+ padding:18px
+}
+
+.card{
+ background:white;
+ border-radius:18px;
+ padding:20px;
+ margin-bottom:16px;
+ box-shadow:0 5px 20px rgba(0,0,0,.07)
+}
+
+h2{
+ color:#173b73;
+ margin-top:0
+}
+
+.grid{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:14px
+}
+
+label{
+ display:block;
+ font-weight:bold;
+ margin-bottom:6px
+}
+
+input,select,textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #d5ddea;
+ border-radius:10px;
+ font-size:16px;
+ font-family:inherit
+}
+
+textarea{
+ min-height:120px;
+ resize:vertical
+}
+
+.full{
+ grid-column:1/-1
+}
+
+.checks{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:9px
+}
+
+.check{
+ padding:11px;
+ background:#f8faff;
+ border:1px solid #dce4ef;
+ border-radius:10px
+}
+
+.check input{
+ width:auto;
+ margin-right:7px
+}
+
+.buttons{
+ display:flex;
+ gap:10px;
+ flex-wrap:wrap;
+ margin-top:16px
+}
+
+button{
+ border:0;
+ border-radius:11px;
+ padding:13px 18px;
+ font-size:16px;
+ font-weight:bold;
+ cursor:pointer
+}
+
+.primary{
+ background:#173b73;
+ color:white
+}
+
+.secondary{
+ background:#eaf1fb;
+ color:#173b73
+}
+
+#result{
+ display:none
+}
+
+.prompt{
+ background:#101828;
+ color:#f8fafc;
+ padding:18px;
+ border-radius:12px;
+ white-space:pre-wrap;
+ line-height:1.7;
+ max-height:650px;
+ overflow:auto
+}
+
+.notice{
+ display:none;
+ background:#e7f7ed;
+ color:#176b36;
+ padding:10px;
+ border-radius:9px;
+ margin-bottom:10px
+}
+
+@media(max-width:700px){
+ .grid,.checks{grid-template-columns:1fr}
+ .full{grid-column:auto}
+ .container{padding:11px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>✨ PromptAI</h1>
+<p>เครื่องมือสร้าง Prompt สำหรับงานครู</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<h2>📚 ข้อมูลพื้นฐาน</h2>
+
+<div class="grid">
+
+<div>
+<label>ประเภทงาน</label>
+<select id="type">
+<option>แผนการจัดการเรียนรู้</option>
+<option>เอกสารวิชาการ</option>
+<option>อินโฟกราฟิก</option>
+<option>โปสเตอร์</option>
+<option>สร้างภาพ</option>
+<option>สร้างวิดีโอ</option>
+<option>งานเขียน</option>
+</select>
+</div>
+
+<div>
+<label>กลุ่มสาระ</label>
+<input id="group" value="พลศึกษา">
+</div>
+
+<div>
+<label>ระดับชั้น</label>
+<input id="level" value="ประถมศึกษาปีที่ 6">
+</div>
+
+<div>
+<label>ชื่อวิชา</label>
+<input id="subject" value="พลศึกษา">
+</div>
+
+<div class="full">
+<label>เรื่อง</label>
+<input id="topic" value="กีฬาแชร์บอล">
+</div>
+
+<div>
+<label>จำนวนชั่วโมง</label>
+<input id="hours" value="10">
+</div>
+
+<div>
+<label>จำนวนแผน</label>
+<input id="plans" value="10">
+</div>
+
+<div>
+<label>เวลา / แผน</label>
+<input id="minutes" value="60 นาที">
+</div>
+
+<div>
+<label>ระดับความละเอียด</label>
+<select id="detail">
+<option>ทั่วไป</option>
+<option>ละเอียด</option>
+<option selected>ละเอียดมาก / พร้อมใช้งาน</option>
+</select>
+</div>
+
+</div>
+</div>
+
+
+<div class="card">
+
+<h2>🎓 รูปแบบการจัดการเรียนรู้</h2>
+
+<select id="method">
+
+<option value="auto">
+⭐ ให้ระบบเลือกให้เหมาะสม
+</option>
+
+<option value="active">
+Active Learning
+</option>
+
+<option value="5e">
+5E
+</option>
+
+<option value="pbl">
+Project-Based Learning (PBL)
+</option>
+
+<option value="cooperative">
+Cooperative Learning
+</option>
+
+<option value="pe5">
+กระบวนการจัดการเรียนรู้พลศึกษา 5 ขั้น
+</option>
+
+</select>
+
+</div>
+
+
+<div class="card">
+
+<h2>📋 เนื้อหาที่ต้องการ</h2>
+
+<div class="checks">
+
+<label class="check">
+<input type="checkbox" checked>
+มาตรฐานการเรียนรู้และตัวชี้วัด
+</label>
+
+<label class="check">
+<input type="checkbox" checked>
+จุดประสงค์ K-P-A
+</label>
+
+<label class="check">
+<input type="checkbox" checked>
+สาระสำคัญ
+</label>
+
+<label class="check">
+<input type="checkbox" checked>
+สาระการเรียนรู้
+</label>
+
+<label class="check">
+<input type="checkbox" checked>
+กิจกรรมการเรียนรู้
+</label>
+
+<label class="check">
+<input type="checkbox" checked>
+สื่อ / อุปกรณ์
+</label>
+
+<label class="check">
+<input type="checkbox" checked>
+การวัดและประเมินผล
+</label>
+
+<label class="check">
+<input type="checkbox" checked>
+แบบประเมิน
+</label>
+
+<label class="check">
+<input type="checkbox" checked>
+Rubric
+</label>
+
+<label class="check">
+<input type="checkbox">
+ใบงาน
+</label>
+
+<label class="check">
+<input type="checkbox">
+บันทึกหลังสอน
+</label>
+
+<label class="check">
+<input type="checkbox">
+ข้อเสนอแนะสำหรับครู
+</label>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<h2>⚙️ เงื่อนไขเพิ่มเติม</h2>
+
+<textarea id="conditions">ใช้ภาษาไทยทางการ
+เหมาะสมกับผู้เรียนระดับประถมศึกษาปีที่ 6
+กิจกรรมต้องปลอดภัยและเหมาะสมกับวัย
+กิจกรรมแต่ละแผนต้องใช้เวลา 60 นาที
+เรียงลำดับทักษะจากพื้นฐานไปสู่การเล่นจริง
+รายละเอียดครบถ้วน
+สามารถนำไปใช้เป็นเอกสารประกอบการสอนและส่งงานทางวิชาการได้
+จัดหัวข้ออย่างเป็นระบบ</textarea>
+
+<div class="buttons">
+
+<button class="primary" onclick="generatePrompt()">
+✨ สร้าง Prompt
+</button>
+
+<button class="secondary" onclick="example()">
+📝 เติมตัวอย่าง
+</button>
+
+<button class="secondary" onclick="clearData()">
+🗑️ ล้าง
+</button>
+
+</div>
+
+</div>
+
+
+<div class="card" id="result">
+
+<h2>🎯 Prompt ที่สร้างแล้ว</h2>
+
+<div class="notice" id="notice">
+คัดลอก Prompt แล้ว
+</div>
+
+<div id="prompt" class="prompt"></div>
+
+<div class="buttons">
+
+<button class="primary" onclick="copyPrompt()">
+📋 คัดลอก Prompt
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+function methodText(){
+
+let m=document.getElementById("method").value;
+
+if(m==="active")
+return "Active Learning โดยเน้นให้ผู้เรียนคิด วิเคราะห์ อภิปราย แลกเปลี่ยนความคิดเห็น และลงมือปฏิบัติจริง";
+
+if(m==="5e")
+return "5E ได้แก่ Engage, Explore, Explain, Elaborate และ Evaluate";
+
+if(m==="pbl")
+return "Project-Based Learning (PBL) โดยให้ผู้เรียนเรียนรู้ผ่านการทำโครงงาน";
+
+if(m==="cooperative")
+return "Cooperative Learning โดยจัดผู้เรียนทำงานร่วมกันเป็นกลุ่ม มีการแบ่งบทบาทและความรับผิดชอบ";
+
+if(m==="pe5")
+return `กระบวนการจัดการเรียนรู้พลศึกษา 5 ขั้น ได้แก่
+1. ขั้นนำเข้าสู่บทเรียน
+2. ขั้นอบอุ่นร่างกาย
+3. ขั้นฝึกทักษะและปฏิบัติกิจกรรม
+4. ขั้นนำทักษะไปใช้ในการเล่น
+5. ขั้นสรุปและผ่อนคลาย`;
+
+return "ให้เลือกวิธีจัดการเรียนรู้ที่เหมาะสมกับเนื้อหา วัย และบริบทของผู้เรียน";
+
+}
+
+
+function selectedContent(){
+
+let result=[];
+
+document.querySelectorAll(".check").forEach(x=>{
+
+let box=x.querySelector("input");
+
+if(box.checked)
+result.push(x.innerText.trim());
+
+});
+
+return result.join("\n- ");
+
+}
+
+
+function generatePrompt(){
+
+let type=document.getElementById("type").value;
+let group=document.getElementById("group").value;
+let level=document.getElementById("level").value;
+let subject=document.getElementById("subject").value;
+let topic=document.getElementById("topic").value;
+let hours=document.getElementById("hours").value;
+let plans=document.getElementById("plans").value;
+let minutes=document.getElementById("minutes").value;
+let detail=document.getElementById("detail").value;
+let conditions=document.getElementById("conditions").value;
+
+let prompt=`คุณคือผู้เชี่ยวชาญด้านการออกแบบการจัดการเรียนรู้และการจัดทำเอกสารทางการศึกษา
+
+โปรดจัดทำ ${type}
+
+ข้อมูลพื้นฐาน
+
+กลุ่มสาระการเรียนรู้: ${group}
+ระดับชั้น: ${level}
+วิชา: ${subject}
+เรื่อง: ${topic}
+
+จำนวนรวม ${hours} ชั่วโมง
+แบ่งเป็น ${plans} แผนการสอน
+แผนละ ${minutes}
+
+ระดับรายละเอียด:
+${detail}
+
+รูปแบบการจัดการเรียนรู้:
+
+${methodText()}
+
+เนื้อหาที่ต้องจัดทำ:
+
+- ${selectedContent()}
+
+ข้อกำหนดเพิ่มเติม:
+
+${conditions}
+
+ให้ทุกแผนมีความต่อเนื่องกันทั้งหน่วยการเรียนรู้
+จัดลำดับเนื้อหาจากง่ายไปยาก
+กิจกรรมต้องเหมาะสมกับวัยของผู้เรียน
+กิจกรรมต้องสอดคล้องกับเวลาในแต่ละแผน
+จุดประสงค์ กิจกรรม และการประเมินผลต้องสอดคล้องกัน
+
+หากมีการอ้างอิงมาตรฐานการเรียนรู้ ตัวชี้วัด หรือหลักสูตร
+ให้ใช้ข้อมูลตามเอกสารทางการศึกษาที่เป็นปัจจุบัน
+ห้ามแต่งรหัสมาตรฐานหรือตัวชี้วัดขึ้นเอง
+หากไม่สามารถตรวจสอบได้ ให้ระบุข้อมูลที่จำเป็นต้องตรวจสอบเพิ่มเติม
+
+รูปแบบผลลัพธ์:
+
+ใช้ภาษาไทยทางการ
+จัดหัวข้ออย่างชัดเจน
+ใช้ลำดับเลข
+รายละเอียดครบถ้วน
+สามารถนำไปแก้ไขและจัดทำเป็นเอกสารทางวิชาการได้
+
+ก่อนเขียนรายละเอียด ให้แสดงโครงสร้างของทั้ง ${plans} แผนก่อน
+
+จากนั้นเขียนรายละเอียดของแต่ละแผนแยกกันอย่างชัดเจน
+
+ห้ามรวมหลายแผนเข้าด้วยกัน`;
+
+document.getElementById("prompt").innerText=prompt;
+
+document.getElementById("result").style.display="block";
+
+document.getElementById("result").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+function copyPrompt(){
+
+let text=document.getElementById("prompt").innerText;
+
+navigator.clipboard.writeText(text).then(()=>{
+
+let n=document.getElementById("notice");
+
+n.style.display="block";
+
+setTimeout(()=>{
+n.style.display="none";
+},2000);
+
+});
+
+}
+
+
+function example(){
+
+document.getElementById("type").value="แผนการจัดการเรียนรู้";
+document.getElementById("group").value="พลศึกษา";
+document.getElementById("level").value="ประถมศึกษาปีที่ 6";
+document.getElementById("subject").value="พลศึกษา";
+document.getElementById("topic").value="กีฬาแชร์บอล";
+document.getElementById("hours").value="10";
+document.getElementById("plans").value="10";
+document.getElementById("minutes").value="60 นาที";
+document.getElementById("method").value="pe5";
+
+document.getElementById("conditions").value=
+`ใช้ภาษาไทยทางการ
+เหมาะสมกับผู้เรียนระดับประถมศึกษาปีที่ 6
+กิจกรรมต้องปลอดภัยและเหมาะสมกับวัย
+กิจกรรมแต่ละแผนต้องใช้เวลา 60 นาที
+เรียงลำดับทักษะจากพื้นฐานไปสู่การเล่นจริง
+รายละเอียดครบถ้วน
+สามารถนำไปใช้เป็นเอกสารประกอบการสอนและส่งงานทางวิชาการได้
+จัดหัวข้ออย่างเป็นระบบ`;
+
+}
+
+
+function clearData(){
+
+document.querySelectorAll("input").forEach(x=>{
+
+if(x.type!=="checkbox")
+x.value="";
+
+});
+
+document.getElementById("conditions").value="";
+
+document.getElementById("result").style.display="none";
+
+}
+
+</script>
+
+</body>
+</html>
