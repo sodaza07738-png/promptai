@@ -2,573 +2,1758 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PromptAI - เครื่องมือสร้าง Prompt</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>PromptAI | เครื่องมือสร้าง Prompt แผนการสอน</title>
 
 <style>
-*{box-sizing:border-box}
+
+*{
+    box-sizing:border-box;
+}
+
 body{
- margin:0;
- font-family:Arial,"Noto Sans Thai",sans-serif;
- background:#f4f6fa;
- color:#172033
+    margin:0;
+    background:#f4f6fb;
+    color:#182033;
+    font-family:
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Noto Sans Thai",
+        sans-serif;
 }
-header{
- background:linear-gradient(135deg,#173b73,#2874c6);
- color:white;
- padding:28px 18px;
-}
-header h1{margin:0;font-size:27px}
-header p{margin:7px 0 0;opacity:.9}
 
 .container{
- max-width:950px;
- margin:auto;
- padding:18px
+    max-width:1050px;
+    margin:auto;
+    padding:20px;
+}
+
+.header{
+    background:linear-gradient(135deg,#183b78,#6844a8);
+    color:white;
+    padding:30px;
+    border-radius:22px;
+    margin-bottom:20px;
+    box-shadow:0 12px 30px rgba(0,0,0,.12);
+}
+
+.header h1{
+    margin:0;
+    font-size:32px;
+}
+
+.header p{
+    margin:8px 0 0;
+    opacity:.9;
 }
 
 .card{
- background:white;
- border-radius:18px;
- padding:20px;
- margin-bottom:16px;
- box-shadow:0 5px 20px rgba(0,0,0,.07)
+    background:white;
+    border-radius:18px;
+    padding:24px;
+    margin-bottom:18px;
+    box-shadow:0 5px 18px rgba(0,0,0,.07);
 }
 
-h2{
- color:#173b73;
- margin-top:0
+.card-title{
+    font-size:21px;
+    font-weight:800;
+    color:#243b75;
+    margin-bottom:18px;
 }
 
 .grid{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:14px
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
 }
 
-label{
- display:block;
- font-weight:bold;
- margin-bottom:6px
+label.title{
+    display:block;
+    font-weight:700;
+    margin-bottom:7px;
 }
 
-input,select,textarea{
- width:100%;
- padding:12px;
- border:1px solid #d5ddea;
- border-radius:10px;
- font-size:16px;
- font-family:inherit
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px 13px;
+    border:1px solid #d7dce7;
+    border-radius:10px;
+    font-size:15px;
+    font-family:inherit;
+    background:white;
 }
 
 textarea{
- min-height:120px;
- resize:vertical
+    min-height:100px;
+    resize:vertical;
 }
 
-.full{
- grid-column:1/-1
+.field{
+    margin-bottom:12px;
 }
 
-.checks{
- display:grid;
- grid-template-columns:1fr 1fr;
- gap:9px
+.options{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
 }
 
-.check{
- padding:11px;
- background:#f8faff;
- border:1px solid #dce4ef;
- border-radius:10px
+.option{
+    display:block;
+    padding:13px;
+    border:1px solid #dfe3eb;
+    border-radius:11px;
+    background:#fafbfe;
+    cursor:pointer;
+    transition:.2s;
 }
 
-.check input{
- width:auto;
- margin-right:7px
+.option:hover{
+    background:#f0f4ff;
+    border-color:#8c9bea;
 }
 
-.buttons{
- display:flex;
- gap:10px;
- flex-wrap:wrap;
- margin-top:16px
+.option input{
+    width:auto;
+    margin-right:8px;
 }
 
-button{
- border:0;
- border-radius:11px;
- padding:13px 18px;
- font-size:16px;
- font-weight:bold;
- cursor:pointer
+.description{
+    color:#6b7280;
+    font-size:13px;
+    margin-top:5px;
+    line-height:1.5;
 }
 
-.primary{
- background:#173b73;
- color:white
+.small-note{
+    color:#687386;
+    font-size:13px;
+    margin-bottom:12px;
 }
 
-.secondary{
- background:#eaf1fb;
- color:#173b73
+.add-btn{
+    border:1px dashed #596ce0;
+    background:#f3f5ff;
+    color:#4053b5;
+    padding:9px 14px;
+    border-radius:9px;
+    cursor:pointer;
+    margin-top:8px;
+    font-family:inherit;
 }
 
-#result{
- display:none
+.custom-item{
+    display:flex;
+    gap:8px;
+    margin-top:9px;
 }
 
-.prompt{
- background:#101828;
- color:#f8fafc;
- padding:18px;
- border-radius:12px;
- white-space:pre-wrap;
- line-height:1.7;
- max-height:650px;
- overflow:auto
+.custom-item input{
+    flex:1;
 }
 
-.notice{
- display:none;
- background:#e7f7ed;
- color:#176b36;
- padding:10px;
- border-radius:9px;
- margin-bottom:10px
+.delete-btn{
+    border:0;
+    background:#fee2e2;
+    color:#991b1b;
+    border-radius:8px;
+    padding:0 12px;
+    cursor:pointer;
+}
+
+.primary-btn{
+    width:100%;
+    border:0;
+    padding:16px;
+    border-radius:13px;
+    background:linear-gradient(135deg,#4f46e5,#6844a8);
+    color:white;
+    font-size:18px;
+    font-weight:800;
+    cursor:pointer;
+}
+
+.secondary-btn{
+    border:0;
+    padding:12px 18px;
+    border-radius:10px;
+    background:#e9edf5;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+.copy-btn{
+    border:0;
+    padding:12px 18px;
+    border-radius:10px;
+    background:#087f73;
+    color:white;
+    cursor:pointer;
+    font-family:inherit;
+}
+
+.output{
+    display:none;
+}
+
+.output textarea{
+    min-height:600px;
+    font-family:monospace;
+    font-size:13px;
+    line-height:1.6;
+}
+
+.action-row{
+    display:flex;
+    gap:10px;
+    margin-top:14px;
+    flex-wrap:wrap;
+}
+
+.plan-box{
+    margin-top:15px;
+    border:1px solid #dce1ec;
+    border-radius:13px;
+    padding:15px;
+    background:#fafbff;
+}
+
+.plan-box h3{
+    margin:0;
+}
+
+.badge{
+    display:inline-block;
+    padding:5px 9px;
+    border-radius:20px;
+    background:#eef2ff;
+    color:#4053b5;
+    font-size:12px;
+    margin:3px;
 }
 
 @media(max-width:700px){
- .grid,.checks{grid-template-columns:1fr}
- .full{grid-column:auto}
- .container{padding:11px}
+
+    .container{
+        padding:12px;
+    }
+
+    .grid,
+    .options{
+        grid-template-columns:1fr;
+    }
+
+    .header h1{
+        font-size:26px;
+    }
+
+    .card{
+        padding:18px;
+    }
 }
+
 </style>
 </head>
 
 <body>
 
-<header>
-<h1>✨ PromptAI</h1>
-<p>เครื่องมือสร้าง Prompt สำหรับงานครู</p>
-</header>
-
 <div class="container">
+
+<!-- HEADER -->
+
+<div class="header">
+
+<h1>🎓 PromptAI</h1>
+
+<p>
+เครื่องมือสร้าง Prompt แผนการจัดการเรียนรู้
+สำหรับครูระดับมัธยมศึกษาปีที่ 1–6
+</p>
+
+</div>
+
+
+<form id="lessonForm">
+
+
+<!-- ================================================= -->
+<!-- 1 -->
+<!-- ================================================= -->
 
 <div class="card">
 
-<h2>📚 ข้อมูลพื้นฐาน</h2>
+<div class="card-title">
+1. 📚 ข้อมูลพื้นฐานรายวิชาและบทเรียน
+</div>
 
 <div class="grid">
 
-<div>
-<label>ประเภทงาน</label>
-<select id="type">
-<option>แผนการจัดการเรียนรู้</option>
-<option>เอกสารวิชาการ</option>
-<option>อินโฟกราฟิก</option>
-<option>โปสเตอร์</option>
-<option>สร้างภาพ</option>
-<option>สร้างวิดีโอ</option>
-<option>งานเขียน</option>
+<div class="field">
+
+<label class="title">
+ระดับชั้น
+</label>
+
+<select id="grade">
+
+<option>ม.1</option>
+<option>ม.2</option>
+<option>ม.3</option>
+<option>ม.4</option>
+<option>ม.5</option>
+<option>ม.6</option>
+
 </select>
+
 </div>
 
-<div>
-<label>กลุ่มสาระ</label>
-<input id="group" value="พลศึกษา">
+
+<div class="field">
+
+<label class="title">
+ปีการศึกษา
+</label>
+
+<input
+id="academicYear"
+value="2569"
+placeholder="เช่น 2569">
+
 </div>
 
-<div>
-<label>ระดับชั้น</label>
-<input id="level" value="ประถมศึกษาปีที่ 6">
+
+<div class="field">
+
+<label class="title">
+รายวิชา
+</label>
+
+<input
+id="subject"
+placeholder="เช่น พลศึกษา">
+
 </div>
 
-<div>
-<label>ชื่อวิชา</label>
-<input id="subject" value="พลศึกษา">
-</div>
 
-<div class="full">
-<label>เรื่อง</label>
-<input id="topic" value="กีฬาแชร์บอล">
-</div>
+<div class="field">
 
-<div>
-<label>จำนวนชั่วโมง</label>
-<input id="hours" value="10">
-</div>
+<label class="title">
+หน่วยการเรียนรู้
+</label>
 
-<div>
-<label>จำนวนแผน</label>
-<input id="plans" value="10">
-</div>
+<input
+id="unit"
+placeholder="เช่น กีฬาแชร์บอล">
 
-<div>
-<label>เวลา / แผน</label>
-<input id="minutes" value="60 นาที">
-</div>
-
-<div>
-<label>ระดับความละเอียด</label>
-<select id="detail">
-<option>ทั่วไป</option>
-<option>ละเอียด</option>
-<option selected>ละเอียดมาก / พร้อมใช้งาน</option>
-</select>
 </div>
 
 </div>
+
+
+<div class="field">
+
+<label class="title">
+หัวข้อเรื่องที่ต้องการสอน
+</label>
+
+<input
+id="topic"
+placeholder="เช่น ทักษะพื้นฐานการส่งและรับลูกแชร์บอล">
+
 </div>
 
+
+<label class="title">
+จำนวนเวลาสอน
+</label>
+
+<div class="options">
+
+<label class="option">
+<input type="radio"
+name="time"
+value="1 ชั่วโมง/สัปดาห์"
+checked>
+1 ชั่วโมง/สัปดาห์
+</label>
+
+<label class="option">
+<input type="radio"
+name="time"
+value="2 ชั่วโมง/สัปดาห์">
+2 ชั่วโมง/สัปดาห์
+</label>
+
+<label class="option">
+<input type="radio"
+name="time"
+value="3 ชั่วโมง/สัปดาห์">
+3 ชั่วโมง/สัปดาห์
+</label>
+
+<label class="option">
+<input type="radio"
+name="time"
+value="กำหนดเอง">
+กำหนดเอง
+</label>
+
+</div>
+
+<br>
+
+<input
+id="customTime"
+placeholder="กรณีเลือกกำหนดเอง เช่น 90 นาที/สัปดาห์">
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- 2 -->
+<!-- ================================================= -->
 
 <div class="card">
 
-<h2>🎓 รูปแบบการจัดการเรียนรู้</h2>
+<div class="card-title">
+2. 📖 มาตรฐานการเรียนรู้และตัวชี้วัด
+</div>
 
-<select id="method">
 
-<option value="auto">
-⭐ ให้ระบบเลือกให้เหมาะสม
+<label class="title">
+มาตรฐานการเรียนรู้
+</label>
+
+<select id="standard">
+
+<option value="">
+— เลือกมาตรฐานการเรียนรู้ —
 </option>
 
-<option value="active">
-Active Learning
+<option>
+เลือกมาตรฐานจากฐานข้อมูลตามรายวิชา
 </option>
 
-<option value="5e">
-5E
-</option>
-
-<option value="pbl">
-Project-Based Learning (PBL)
-</option>
-
-<option value="cooperative">
-Cooperative Learning
-</option>
-
-<option value="pe5">
-กระบวนการจัดการเรียนรู้พลศึกษา 5 ขั้น
+<option>
+กำหนดมาตรฐานเอง
 </option>
 
 </select>
 
+<textarea
+id="standardCustom"
+placeholder="หากต้องการกำหนดเอง ให้เขียนมาตรฐานการเรียนรู้"></textarea>
+
+
+<button
+type="button"
+class="add-btn"
+onclick="addCustom('standardList','มาตรฐานการเรียนรู้')">
+
+＋ เพิ่มมาตรฐานเอง
+
+</button>
+
+<div id="standardList"></div>
+
+
+<br>
+
+
+<label class="title">
+ตัวชี้วัดที่เกี่ยวข้อง
+</label>
+
+<select id="indicator">
+
+<option value="">
+— เลือกตัวชี้วัด —
+</option>
+
+<option>
+เลือกตัวชี้วัดตามมาตรฐาน
+</option>
+
+<option>
+กำหนดตัวชี้วัดเอง
+</option>
+
+</select>
+
+<textarea
+id="indicatorCustom"
+placeholder="หากต้องการกำหนดเอง ให้เขียนตัวชี้วัด"></textarea>
+
+
+<button
+type="button"
+class="add-btn"
+onclick="addCustom('indicatorList','ตัวชี้วัด')">
+
+＋ เพิ่มตัวชี้วัดเอง
+
+</button>
+
+<div id="indicatorList"></div>
+
+
+<p class="small-note">
+
+หมายเหตุ: หากเชื่อมฐานข้อมูลหลักสูตรในอนาคต
+ระบบสามารถกรองมาตรฐานและตัวชี้วัดตามระดับชั้นและรายวิชาได้
+
+</p>
+
 </div>
 
 
+
+<!-- ================================================= -->
+<!-- 3 -->
+<!-- ================================================= -->
+
 <div class="card">
 
-<h2>📋 เนื้อหาที่ต้องการ</h2>
+<div class="card-title">
+3. 🎯 จุดประสงค์การเรียนรู้ (K-P-A)
+</div>
 
-<div class="checks">
 
-<label class="check">
-<input type="checkbox" checked>
-มาตรฐานการเรียนรู้และตัวชี้วัด
+<label class="title">
+K — Knowledge | ด้านความรู้
 </label>
 
-<label class="check">
-<input type="checkbox" checked>
-จุดประสงค์ K-P-A
+<textarea
+id="knowledge"
+placeholder="นักเรียนควรรู้อะไร เข้าใจอะไร"></textarea>
+
+
+<label class="title">
+P — Process / Practice | ด้านทักษะ/กระบวนการ
 </label>
 
-<label class="check">
-<input type="checkbox" checked>
-สาระสำคัญ
+<textarea
+id="process"
+placeholder="นักเรียนควรสามารถทำอะไรหรือปฏิบัติอะไรได้"></textarea>
+
+
+<label class="title">
+A — Attitude | ด้านเจตคติ/คุณลักษณะ
 </label>
 
-<label class="check">
-<input type="checkbox" checked>
-สาระการเรียนรู้
+<textarea
+id="attitude"
+placeholder="นักเรียนควรมีเจตคติ คุณธรรม หรือพฤติกรรมอย่างไร"></textarea>
+
+
+<label class="title">
+💡 สิ่งที่ครูอยากให้เกิดขึ้นในชั้นเรียน
 </label>
 
-<label class="check">
-<input type="checkbox" checked>
-กิจกรรมการเรียนรู้
+<textarea
+id="teacherGoal"
+placeholder="เช่น ต้องการให้นักเรียนกล้าแสดงความคิดเห็น ช่วยเหลือกัน และนำความรู้ไปใช้จริง"></textarea>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- 4 -->
+<!-- ================================================= -->
+
+<div class="card">
+
+<div class="card-title">
+4. 🧠 แนวการจัดการเรียนรู้
+</div>
+
+<p class="small-note">
+เลือกได้ 1 รูปแบบ
+</p>
+
+
+<div class="options">
+
+<label class="option">
+<input type="radio" name="method" value="5E" checked>
+<b>5E</b>
+<div class="description">
+การจัดการเรียนรู้แบบ 5 ขั้น
+</div>
 </label>
 
-<label class="check">
-<input type="checkbox" checked>
-สื่อ / อุปกรณ์
+
+<label class="option">
+<input type="radio" name="method" value="PBL">
+<b>PBL</b>
+<div class="description">
+การเรียนรู้โดยใช้โครงงานเป็นฐาน
+</div>
 </label>
 
-<label class="check">
-<input type="checkbox" checked>
-การวัดและประเมินผล
+
+<label class="option">
+<input type="radio" name="method" value="Cooperative Learning">
+<b>Cooperative Learning</b>
+<div class="description">
+การเรียนรู้แบบร่วมมือ
+</div>
 </label>
 
-<label class="check">
-<input type="checkbox" checked>
-แบบประเมิน
+
+<label class="option">
+<input type="radio" name="method" value="Inquiry-Based Learning">
+<b>Inquiry-Based Learning</b>
+<div class="description">
+การเรียนรู้โดยใช้กระบวนการสืบเสาะหาความรู้
+</div>
 </label>
 
-<label class="check">
-<input type="checkbox" checked>
+
+<label class="option">
+<input type="radio" name="method" value="Problem-Based Learning">
+<b>Problem-Based Learning</b>
+<div class="description">
+การเรียนรู้โดยใช้ปัญหาเป็นฐาน
+</div>
+</label>
+
+
+<label class="option">
+<input type="radio" name="method" value="STEM/STEAM">
+<b>STEM/STEAM</b>
+<div class="description">
+การเรียนรู้แบบบูรณาการ
+</div>
+</label>
+
+
+<label class="option">
+<input type="radio" name="method" value="Game-Based Learning">
+<b>Game-Based Learning</b>
+<div class="description">
+การเรียนรู้โดยใช้เกมเป็นฐาน
+</div>
+</label>
+
+
+<label class="option">
+<input type="radio" name="method" value="Flipped Classroom">
+<b>Flipped Classroom</b>
+<div class="description">
+ห้องเรียนกลับด้าน
+</div>
+</label>
+
+
+<label class="option">
+<input type="radio" name="method" value="Learning by Doing">
+<b>Learning by Doing</b>
+<div class="description">
+การเรียนรู้จากการลงมือปฏิบัติ
+</div>
+</label>
+
+
+<label class="option">
+<input type="radio" name="method" value="Case-Based Learning">
+<b>Case-Based Learning</b>
+<div class="description">
+การเรียนรู้โดยใช้กรณีศึกษา
+</div>
+</label>
+
+
+<label class="option">
+<input type="radio" name="method" value="Experiential Learning">
+<b>Experiential Learning</b>
+<div class="description">
+การเรียนรู้จากประสบการณ์
+</div>
+</label>
+
+
+<label class="option">
+<input type="radio" name="method" value="Discovery Learning">
+<b>Discovery Learning</b>
+<div class="description">
+การเรียนรู้โดยการค้นพบ
+</div>
+</label>
+
+
+<label class="option">
+<input type="radio" name="method" value="สถานการณ์เป็นฐาน">
+<b>สถานการณ์เป็นฐาน</b>
+<div class="description">
+เรียนรู้ผ่านสถานการณ์หรือเหตุการณ์จำลอง
+</div>
+</label>
+
+
+<label class="option">
+<input type="radio" name="method" value="คำถามเป็นฐาน">
+<b>คำถามเป็นฐาน</b>
+<div class="description">
+ใช้คำถามเป็นตัวขับเคลื่อนการเรียนรู้
+</div>
+</label>
+
+
+<label class="option">
+<input type="radio" name="method" value="อื่น ๆ">
+<b>อื่น ๆ</b>
+<div class="description">
+กำหนดรูปแบบเอง
+</div>
+</label>
+
+</div>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- 5 -->
+<!-- ================================================= -->
+
+<div class="card">
+
+<div class="card-title">
+5. 🏆 สมรรถนะสำคัญ & คุณลักษณะอันพึงประสงค์
+</div>
+
+
+<h3>
+สมรรถนะสำคัญ 5 ด้าน
+</h3>
+
+
+<div class="options">
+
+<label class="option">
+<input type="checkbox"
+name="competency"
+value="ความสามารถในการสื่อสาร">
+ความสามารถในการสื่อสาร
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="competency"
+value="ความสามารถในการคิด">
+ความสามารถในการคิด
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="competency"
+value="ความสามารถในการแก้ปัญหา">
+ความสามารถในการแก้ปัญหา
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="competency"
+value="ความสามารถในการใช้ทักษะชีวิต">
+ความสามารถในการใช้ทักษะชีวิต
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="competency"
+value="ความสามารถในการใช้เทคโนโลยี">
+ความสามารถในการใช้เทคโนโลยี
+</label>
+
+</div>
+
+
+<h3>
+คุณลักษณะอันพึงประสงค์ 8 ประการ
+</h3>
+
+
+<div class="options">
+
+<label class="option">
+<input type="checkbox"
+name="trait"
+value="รักชาติ ศาสน์ กษัตริย์">
+รักชาติ ศาสน์ กษัตริย์
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="trait"
+value="ซื่อสัตย์สุจริต">
+ซื่อสัตย์สุจริต
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="trait"
+value="มีวินัย">
+มีวินัย
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="trait"
+value="ใฝ่เรียนรู้">
+ใฝ่เรียนรู้
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="trait"
+value="อยู่อย่างพอเพียง">
+อยู่อย่างพอเพียง
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="trait"
+value="มุ่งมั่นในการทำงาน">
+มุ่งมั่นในการทำงาน
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="trait"
+value="รักความเป็นไทย">
+รักความเป็นไทย
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="trait"
+value="มีจิตสาธารณะ">
+มีจิตสาธารณะ
+</label>
+
+</div>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- 6 -->
+<!-- ================================================= -->
+
+<div class="card">
+
+<div class="card-title">
+6. 🏫 บริบทห้องเรียนและอุปกรณ์
+</div>
+
+<p class="small-note">
+เลือก 1 รูปแบบ
+</p>
+
+
+<div class="options">
+
+<label class="option">
+
+<input
+type="radio"
+name="context"
+value="ห้องเรียนทั่วไป"
+checked>
+
+<b>🏫 ห้องเรียนทั่วไป</b>
+
+<div class="description">
+
+ห้องเรียนปกติ • ใช้กระดานดำ/ไวท์บอร์ด •
+มีโต๊ะและเก้าอี้ • ใช้หนังสือเรียนและใบงาน
+
+</div>
+
+</label>
+
+
+<label class="option">
+
+<input
+type="radio"
+name="context"
+value="ห้องเรียนพร้อมเทคโนโลยี">
+
+<b>💻 ห้องเรียนพร้อมเทคโนโลยี</b>
+
+<div class="description">
+
+มีโปรเจกเตอร์หรือจอ •
+คอมพิวเตอร์ครู •
+ใช้สื่อภาพและวิดีโอ
+
+</div>
+
+</label>
+
+
+<label class="option">
+
+<input
+type="radio"
+name="context"
+value="ห้องเรียนดิจิทัล">
+
+<b>📱 ห้องเรียนดิจิทัล</b>
+
+<div class="description">
+
+มีอินเทอร์เน็ต •
+โทรศัพท์หรือแท็บเล็ต •
+ใช้สื่อออนไลน์
+
+</div>
+
+</label>
+
+
+<label class="option">
+
+<input
+type="radio"
+name="context"
+value="ห้องเรียนเน้นการทำงานกลุ่ม">
+
+<b>👥 ห้องเรียนเน้นการทำงานกลุ่ม</b>
+
+<div class="description">
+
+จัดโต๊ะเป็นกลุ่ม •
+มีพื้นที่ทำกิจกรรม •
+มีใบงานและอุปกรณ์สำหรับกลุ่ม
+
+</div>
+
+</label>
+
+
+<label class="option">
+
+<input
+type="radio"
+name="context"
+value="ห้องเรียนจำกัดด้านอุปกรณ์">
+
+<b>📝 ห้องเรียนจำกัดด้านอุปกรณ์</b>
+
+<div class="description">
+
+ใช้กระดานเป็นหลัก •
+หนังสือเรียน •
+ใบงาน •
+อุปกรณ์พื้นฐานที่มีในโรงเรียน
+
+</div>
+
+</label>
+
+</div>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- 7 -->
+<!-- ================================================= -->
+
+<div class="card">
+
+<div class="card-title">
+7. 🌏 ทักษะศตวรรษที่ 21
+</div>
+
+<div class="options">
+
+<label class="option">
+<input type="checkbox"
+name="skill"
+value="Critical Thinking — การคิดอย่างมีวิจารณญาณ">
+Critical Thinking — การคิดอย่างมีวิจารณญาณ
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="skill"
+value="Creativity — ความคิดสร้างสรรค์">
+Creativity — ความคิดสร้างสรรค์
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="skill"
+value="Collaboration — การทำงานร่วมกัน">
+Collaboration — การทำงานร่วมกัน
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="skill"
+value="Communication — การสื่อสาร">
+Communication — การสื่อสาร
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="skill"
+value="Problem Solving — การแก้ปัญหา">
+Problem Solving — การแก้ปัญหา
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="skill"
+value="Digital Literacy — การรู้เท่าทันดิจิทัล">
+Digital Literacy — การรู้เท่าทันดิจิทัล
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="skill"
+value="Information Literacy — การรู้เท่าทันสารสนเทศ">
+Information Literacy — การรู้เท่าทันสารสนเทศ
+</label>
+
+<label class="option">
+<input type="checkbox"
+name="skill"
+value="Media Literacy — การรู้เท่าทันสื่อ">
+Media Literacy — การรู้เท่าทันสื่อ
+</label>
+
+</div>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- 8 -->
+<!-- ================================================= -->
+
+<div class="card">
+
+<div class="card-title">
+8. 🔗 การบูรณาการ
+</div>
+
+<p class="small-note">
+เลือก 1
+</p>
+
+
+<div class="options">
+
+<label class="option">
+<input type="radio"
+name="integration"
+value="ไม่บูรณาการ"
+checked>
+ไม่บูรณาการ
+</label>
+
+<label class="option">
+<input type="radio"
+name="integration"
+value="ภาษาไทย">
+ภาษาไทย
+</label>
+
+<label class="option">
+<input type="radio"
+name="integration"
+value="คณิตศาสตร์">
+คณิตศาสตร์
+</label>
+
+<label class="option">
+<input type="radio"
+name="integration"
+value="วิทยาศาสตร์">
+วิทยาศาสตร์
+</label>
+
+<label class="option">
+<input type="radio"
+name="integration"
+value="สังคมศึกษา">
+สังคมศึกษา
+</label>
+
+<label class="option">
+<input type="radio"
+name="integration"
+value="ศิลปะ">
+ศิลปะ
+</label>
+
+<label class="option">
+<input type="radio"
+name="integration"
+value="การงานอาชีพ">
+การงานอาชีพ
+</label>
+
+<label class="option">
+<input type="radio"
+name="integration"
+value="ภาษาต่างประเทศ">
+ภาษาต่างประเทศ
+</label>
+
+<label class="option">
+<input type="radio"
+name="integration"
+value="อื่น ๆ">
+อื่น ๆ
+</label>
+
+</div>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- 9 -->
+<!-- ================================================= -->
+
+<div class="card">
+
+<div class="card-title">
+9. 📝 การวัดและประเมินผล
+</div>
+
+<p class="small-note">
+เลือก 1 แนวทาง
+</p>
+
+
+<div class="options">
+
+<label class="option">
+<input type="radio"
+name="assessment"
+value="ออกแบบให้สอดคล้องกับ K-P-A"
+checked>
+
+ออกแบบให้สอดคล้องกับ K-P-A
+
+</label>
+
+<label class="option">
+<input type="radio"
+name="assessment"
+value="ก่อนเรียน–ระหว่างเรียน–หลังเรียน">
+
+ก่อนเรียน–ระหว่างเรียน–หลังเรียน
+
+</label>
+
+<label class="option">
+<input type="radio"
+name="assessment"
+value="การประเมินตามสภาพจริง">
+
+การประเมินตามสภาพจริง
+
+</label>
+
+<label class="option">
+<input type="radio"
+name="assessment"
+value="Performance Assessment">
+
+Performance Assessment
+
+</label>
+
+<label class="option">
+<input type="radio"
+name="assessment"
+value="Portfolio">
+
+Portfolio
+
+</label>
+
+<label class="option">
+<input type="radio"
+name="assessment"
+value="Rubric">
+
 Rubric
+
 </label>
 
-<label class="check">
-<input type="checkbox">
-ใบงาน
-</label>
+<label class="option">
+<input type="radio"
+name="assessment"
+value="กำหนดเอง">
 
-<label class="check">
-<input type="checkbox">
-บันทึกหลังสอน
-</label>
+กำหนดเอง
 
-<label class="check">
-<input type="checkbox">
-ข้อเสนอแนะสำหรับครู
 </label>
 
 </div>
 
 </div>
 
+
+
+<!-- ================================================= -->
+<!-- 10 -->
+<!-- ================================================= -->
 
 <div class="card">
 
-<h2>⚙️ เงื่อนไขเพิ่มเติม</h2>
+<div class="card-title">
+10. ⚙️ เงื่อนไขเพิ่มเติม
+</div>
 
-<textarea id="conditions">ใช้ภาษาไทยทางการ
-เหมาะสมกับผู้เรียนระดับประถมศึกษาปีที่ 6
-กิจกรรมต้องปลอดภัยและเหมาะสมกับวัย
-กิจกรรมแต่ละแผนต้องใช้เวลา 60 นาที
-เรียงลำดับทักษะจากพื้นฐานไปสู่การเล่นจริง
-รายละเอียดครบถ้วน
-สามารถนำไปใช้เป็นเอกสารประกอบการสอนและส่งงานทางวิชาการได้
-จัดหัวข้ออย่างเป็นระบบ</textarea>
+<textarea
+id="extra"
+placeholder="เช่น ต้องการให้นักเรียนมีส่วนร่วมทุกคน กิจกรรมสนุกและปลอดภัย ใช้อุปกรณ์ที่หาได้ง่าย"></textarea>
 
-<div class="buttons">
+<br><br>
 
-<button class="primary" onclick="generatePrompt()">
-✨ สร้าง Prompt
-</button>
+<button
+type="submit"
+class="primary-btn">
 
-<button class="secondary" onclick="example()">
-📝 เติมตัวอย่าง
-</button>
+✨ สร้าง Prompt ฉบับครูมืออาชีพ
 
-<button class="secondary" onclick="clearData()">
-🗑️ ล้าง
 </button>
 
 </div>
 
+</form>
+
+
+
+<!-- ================================================= -->
+<!-- OUTPUT -->
+<!-- ================================================= -->
+
+<div class="card output" id="output">
+
+<div class="card-title">
+📋 Prompt ที่สร้างเสร็จแล้ว
 </div>
 
 
-<div class="card" id="result">
+<textarea
+id="promptOutput"
+readonly>
+</textarea>
 
-<h2>🎯 Prompt ที่สร้างแล้ว</h2>
 
-<div class="notice" id="notice">
-คัดลอก Prompt แล้ว
-</div>
+<div class="action-row">
 
-<div id="prompt" class="prompt"></div>
+<button
+class="copy-btn"
+onclick="copyPrompt()">
 
-<div class="buttons">
-
-<button class="primary" onclick="copyPrompt()">
 📋 คัดลอก Prompt
+
+</button>
+
+
+<button
+class="secondary-btn"
+onclick="addPlan()">
+
+＋ เพิ่มแผนการจัดการเรียนรู้
+
 </button>
 
 </div>
 
-</div>
+
+<div id="plans"></div>
 
 </div>
+
+
+</div>
+
 
 
 <script>
 
-function methodText(){
 
-let m=document.getElementById("method").value;
+// =====================================================
+// Helper
+// =====================================================
 
-if(m==="active")
-return "Active Learning โดยเน้นให้ผู้เรียนคิด วิเคราะห์ อภิปราย แลกเปลี่ยนความคิดเห็น และลงมือปฏิบัติจริง";
+function getValue(id){
 
-if(m==="5e")
-return "5E ได้แก่ Engage, Explore, Explain, Elaborate และ Evaluate";
-
-if(m==="pbl")
-return "Project-Based Learning (PBL) โดยให้ผู้เรียนเรียนรู้ผ่านการทำโครงงาน";
-
-if(m==="cooperative")
-return "Cooperative Learning โดยจัดผู้เรียนทำงานร่วมกันเป็นกลุ่ม มีการแบ่งบทบาทและความรับผิดชอบ";
-
-if(m==="pe5")
-return `กระบวนการจัดการเรียนรู้พลศึกษา 5 ขั้น ได้แก่
-1. ขั้นนำเข้าสู่บทเรียน
-2. ขั้นอบอุ่นร่างกาย
-3. ขั้นฝึกทักษะและปฏิบัติกิจกรรม
-4. ขั้นนำทักษะไปใช้ในการเล่น
-5. ขั้นสรุปและผ่อนคลาย`;
-
-return "ให้เลือกวิธีจัดการเรียนรู้ที่เหมาะสมกับเนื้อหา วัย และบริบทของผู้เรียน";
+    return document
+        .getElementById(id)
+        .value
+        .trim();
 
 }
 
 
-function selectedContent(){
+function getRadio(name){
 
-let result=[];
+    const item =
+        document.querySelector(
+            'input[name="'+name+'"]:checked'
+        );
 
-document.querySelectorAll(".check").forEach(x=>{
+    return item ? item.value : "";
 
-let box=x.querySelector("input");
+}
 
-if(box.checked)
-result.push(x.innerText.trim());
+
+function getChecked(name){
+
+    return [...document.querySelectorAll(
+        'input[name="'+name+'"]:checked'
+    )].map(x => x.value);
+
+}
+
+
+function getCustomItems(id){
+
+    return [...document.querySelectorAll(
+        '#'+id+' input'
+    )]
+    .map(x => x.value.trim())
+    .filter(Boolean);
+
+}
+
+
+// =====================================================
+// Add custom standard / indicator
+// =====================================================
+
+function addCustom(containerId, label){
+
+    const container =
+        document.getElementById(containerId);
+
+    const row =
+        document.createElement("div");
+
+    row.className = "custom-item";
+
+    row.innerHTML = `
+
+        <input
+        type="text"
+        placeholder="กรอก${label}">
+
+        <button
+        type="button"
+        class="delete-btn"
+        onclick="this.parentElement.remove()">
+
+        ลบ
+
+        </button>
+
+    `;
+
+    container.appendChild(row);
+
+}
+
+
+
+// =====================================================
+// Generate Prompt
+// =====================================================
+
+document
+.getElementById("lessonForm")
+.addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    const time =
+        getRadio("time") === "กำหนดเอง"
+        ? getValue("customTime")
+        : getRadio("time");
+
+
+    const standards = [
+
+        getValue("standardCustom"),
+
+        ...getCustomItems("standardList")
+
+    ].filter(Boolean);
+
+
+    const indicators = [
+
+        getValue("indicatorCustom"),
+
+        ...getCustomItems("indicatorList")
+
+    ].filter(Boolean);
+
+
+    const competencies =
+        getChecked("competency");
+
+
+    const traits =
+        getChecked("trait");
+
+
+    const skills =
+        getChecked("skill");
+
+
+    const prompt = `
+
+คุณคือ "ครูผู้เชี่ยวชาญด้านการออกแบบการจัดการเรียนรู้"
+และเป็นผู้เชี่ยวชาญด้านการจัดทำแผนการจัดการเรียนรู้
+สำหรับสถานศึกษาระดับมัธยมศึกษาในประเทศไทย
+
+หน้าที่ของคุณคือจัดทำแผนการจัดการเรียนรู้
+ที่มีความถูกต้อง เป็นระบบ ใช้งานได้จริง
+และมีความสอดคล้องกันทุกองค์ประกอบ
+
+==================================================
+ข้อมูลพื้นฐานรายวิชาและบทเรียน
+==================================================
+
+ระดับชั้น:
+${getValue("grade")}
+
+ปีการศึกษา:
+${getValue("academicYear")}
+
+รายวิชา:
+${getValue("subject")}
+
+หน่วยการเรียนรู้:
+${getValue("unit")}
+
+หัวข้อเรื่อง:
+${getValue("topic")}
+
+จำนวนเวลาสอน:
+${time}
+
+
+==================================================
+มาตรฐานการเรียนรู้และตัวชี้วัด
+==================================================
+
+มาตรฐานการเรียนรู้:
+${standards.join("\n") || "ให้ตรวจสอบและเลือกให้เหมาะสมกับรายวิชาและระดับชั้น"}
+
+ตัวชี้วัด:
+${indicators.join("\n") || "ให้ตรวจสอบและเลือกให้เหมาะสมกับหัวข้อ"}
+
+ข้อสำคัญ:
+ห้ามสร้างรหัสมาตรฐานหรือรหัสตัวชี้วัดขึ้นมาเอง
+หากข้อมูลไม่สามารถยืนยันได้
+ให้ระบุว่า [ต้องตรวจสอบข้อมูลหลักสูตร]
+
+
+==================================================
+จุดประสงค์การเรียนรู้ K-P-A
+==================================================
+
+K — ด้านความรู้:
+${getValue("knowledge")}
+
+P — ด้านทักษะ/กระบวนการ:
+${getValue("process")}
+
+A — ด้านเจตคติ/คุณลักษณะ:
+${getValue("attitude")}
+
+สิ่งที่ครูอยากให้เกิดขึ้นในชั้นเรียน:
+${getValue("teacherGoal")}
+
+
+==================================================
+แนวการจัดการเรียนรู้
+==================================================
+
+${getRadio("method")}
+
+ต้องออกแบบกิจกรรมให้สอดคล้องกับหลักการ
+และขั้นตอนของรูปแบบการจัดการเรียนรู้ที่เลือก
+ไม่ใช่เพียงระบุชื่อรูปแบบเท่านั้น
+
+
+==================================================
+สมรรถนะสำคัญ
+==================================================
+
+${competencies.join("\n") || "พิจารณาตามความเหมาะสม"}
+
+
+==================================================
+คุณลักษณะอันพึงประสงค์
+==================================================
+
+${traits.join("\n") || "พิจารณาตามความเหมาะสม"}
+
+
+==================================================
+บริบทห้องเรียนและอุปกรณ์
+==================================================
+
+${getRadio("context")}
+
+ออกแบบกิจกรรมให้สามารถดำเนินการได้จริง
+ภายใต้ข้อจำกัดของห้องเรียนดังกล่าว
+
+
+==================================================
+ทักษะศตวรรษที่ 21
+==================================================
+
+${skills.join("\n") || "พิจารณาตามความเหมาะสม"}
+
+
+==================================================
+การบูรณาการ
+==================================================
+
+${getRadio("integration")}
+
+
+==================================================
+การวัดและประเมินผล
+==================================================
+
+${getRadio("assessment")}
+
+การประเมินต้องสัมพันธ์กับจุดประสงค์ K-P-A
+และสามารถนำไปใช้ประเมินผู้เรียนได้จริง
+
+
+==================================================
+เงื่อนไขเพิ่มเติมจากครู
+==================================================
+
+${getValue("extra") || "ไม่มีเงื่อนไขเพิ่มเติม"}
+
+
+==================================================
+คำสั่งในการจัดทำแผน
+==================================================
+
+1. วิเคราะห์ความสอดคล้องของ
+มาตรฐาน → ตัวชี้วัด → จุดประสงค์ → กิจกรรม → การประเมิน
+
+2. ออกแบบกิจกรรมให้เหมาะสมกับระดับชั้น
+
+3. กิจกรรมต้องเหมาะสมกับเวลาที่กำหนด
+
+4. กิจกรรมต้องสอดคล้องกับบริบทห้องเรียนและอุปกรณ์
+
+5. กิจกรรมต้องส่งเสริมการมีส่วนร่วมของผู้เรียน
+
+6. ใช้รูปแบบการจัดการเรียนรู้ที่เลือกอย่างถูกต้อง
+
+7. กำหนดบทบาทของครูและผู้เรียนให้ชัดเจน
+
+8. จัดทำสื่อและแหล่งเรียนรู้ให้เหมาะสม
+
+9. จัดทำการวัดและประเมินผลให้ตรงกับ K-P-A
+
+10. หากเหมาะสมให้สร้างเกณฑ์การประเมิน
+และ Rubric ที่สามารถใช้งานจริง
+
+11. ใช้ภาษาไทยทางการ
+เหมาะสำหรับจัดทำเอกสารประกอบการสอน
+
+12. ห้ามเพิ่มข้อมูลที่ไม่ได้รับจากครู
+เว้นแต่เป็นการออกแบบกิจกรรม
+หรือส่วนประกอบของแผนที่จำเป็น
+
+
+==================================================
+รูปแบบผลลัพธ์
+==================================================
+
+จัดทำผลลัพธ์ตามลำดับดังนี้
+
+1. ชื่อแผนการจัดการเรียนรู้
+
+2. ข้อมูลพื้นฐาน
+
+3. มาตรฐานการเรียนรู้และตัวชี้วัด
+
+4. สาระสำคัญ
+
+5. จุดประสงค์การเรียนรู้ K-P-A
+
+6. สาระการเรียนรู้
+
+7. สมรรถนะสำคัญของผู้เรียน
+
+8. คุณลักษณะอันพึงประสงค์
+
+9. ทักษะศตวรรษที่ 21
+
+10. กิจกรรมการเรียนรู้
+โดยละเอียดตามรูปแบบที่เลือก
+
+11. สื่อและแหล่งเรียนรู้
+
+12. การวัดและประเมินผล
+
+13. เครื่องมือประเมิน
+
+14. เกณฑ์การประเมิน
+
+15. Rubric หากเหมาะสม
+
+16. งานหรือกิจกรรมต่อยอด
+
+17. บันทึกหลังการจัดการเรียนรู้
+
+ตรวจสอบความสอดคล้องของแผนทั้งหมด
+ก่อนส่งผลลัพธ์
+`;
+
+
+    document.getElementById("promptOutput").value =
+        prompt.trim();
+
+
+    document.getElementById("output").style.display =
+        "block";
+
+
+    document.getElementById("output")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
 
 });
 
-return result.join("\n- ");
+
+
+// =====================================================
+// Copy
+// =====================================================
+
+async function copyPrompt(){
+
+    const text =
+        document.getElementById("promptOutput").value;
+
+    try{
+
+        await navigator.clipboard.writeText(text);
+
+        alert("คัดลอก Prompt เรียบร้อยแล้ว");
+
+    }catch(error){
+
+        const box =
+            document.getElementById("promptOutput");
+
+        box.select();
+
+        document.execCommand("copy");
+
+        alert("คัดลอก Prompt เรียบร้อยแล้ว");
+
+    }
 
 }
 
 
-function generatePrompt(){
 
-let type=document.getElementById("type").value;
-let group=document.getElementById("group").value;
-let level=document.getElementById("level").value;
-let subject=document.getElementById("subject").value;
-let topic=document.getElementById("topic").value;
-let hours=document.getElementById("hours").value;
-let plans=document.getElementById("plans").value;
-let minutes=document.getElementById("minutes").value;
-let detail=document.getElementById("detail").value;
-let conditions=document.getElementById("conditions").value;
+// =====================================================
+// Add Plan
+// =====================================================
 
-let prompt=`คุณคือผู้เชี่ยวชาญด้านการออกแบบการจัดการเรียนรู้และการจัดทำเอกสารทางการศึกษา
+let planNumber = 1;
 
-โปรดจัดทำ ${type}
 
-ข้อมูลพื้นฐาน
+function addPlan(){
 
-กลุ่มสาระการเรียนรู้: ${group}
-ระดับชั้น: ${level}
-วิชา: ${subject}
-เรื่อง: ${topic}
+    planNumber++;
 
-จำนวนรวม ${hours} ชั่วโมง
-แบ่งเป็น ${plans} แผนการสอน
-แผนละ ${minutes}
+    const container =
+        document.getElementById("plans");
 
-ระดับรายละเอียด:
-${detail}
 
-รูปแบบการจัดการเรียนรู้:
+    const box =
+        document.createElement("div");
 
-${methodText()}
+    box.className = "plan-box";
 
-เนื้อหาที่ต้องจัดทำ:
 
-- ${selectedContent()}
+    box.innerHTML = `
 
-ข้อกำหนดเพิ่มเติม:
+        <h3>
+        📘 แผนการจัดการเรียนรู้ที่ ${planNumber}
+        </h3>
 
-${conditions}
+        <p>
+        สามารถสร้างข้อมูลของแผนใหม่แยกจากแผนก่อนหน้าได้
+        </p>
 
-ให้ทุกแผนมีความต่อเนื่องกันทั้งหน่วยการเรียนรู้
-จัดลำดับเนื้อหาจากง่ายไปยาก
-กิจกรรมต้องเหมาะสมกับวัยของผู้เรียน
-กิจกรรมต้องสอดคล้องกับเวลาในแต่ละแผน
-จุดประสงค์ กิจกรรม และการประเมินผลต้องสอดคล้องกัน
+        <button
+        class="secondary-btn"
+        onclick="this.parentElement.remove()">
 
-หากมีการอ้างอิงมาตรฐานการเรียนรู้ ตัวชี้วัด หรือหลักสูตร
-ให้ใช้ข้อมูลตามเอกสารทางการศึกษาที่เป็นปัจจุบัน
-ห้ามแต่งรหัสมาตรฐานหรือตัวชี้วัดขึ้นเอง
-หากไม่สามารถตรวจสอบได้ ให้ระบุข้อมูลที่จำเป็นต้องตรวจสอบเพิ่มเติม
+        ลบแผนนี้
 
-รูปแบบผลลัพธ์:
+        </button>
 
-ใช้ภาษาไทยทางการ
-จัดหัวข้ออย่างชัดเจน
-ใช้ลำดับเลข
-รายละเอียดครบถ้วน
-สามารถนำไปแก้ไขและจัดทำเป็นเอกสารทางวิชาการได้
+    `;
 
-ก่อนเขียนรายละเอียด ให้แสดงโครงสร้างของทั้ง ${plans} แผนก่อน
 
-จากนั้นเขียนรายละเอียดของแต่ละแผนแยกกันอย่างชัดเจน
-
-ห้ามรวมหลายแผนเข้าด้วยกัน`;
-
-document.getElementById("prompt").innerText=prompt;
-
-document.getElementById("result").style.display="block";
-
-document.getElementById("result").scrollIntoView({
-behavior:"smooth"
-});
+    container.appendChild(box);
 
 }
 
 
-function copyPrompt(){
 
-let text=document.getElementById("prompt").innerText;
+// =====================================================
+// Prevent accidental submit from custom buttons
+// =====================================================
 
-navigator.clipboard.writeText(text).then(()=>{
+document
+.querySelectorAll(".add-btn")
+.forEach(button => {
 
-let n=document.getElementById("notice");
+    button.addEventListener(
+        "click",
+        function(event){
 
-n.style.display="block";
+            event.preventDefault();
 
-setTimeout(()=>{
-n.style.display="none";
-},2000);
-
-});
-
-}
-
-
-function example(){
-
-document.getElementById("type").value="แผนการจัดการเรียนรู้";
-document.getElementById("group").value="พลศึกษา";
-document.getElementById("level").value="ประถมศึกษาปีที่ 6";
-document.getElementById("subject").value="พลศึกษา";
-document.getElementById("topic").value="กีฬาแชร์บอล";
-document.getElementById("hours").value="10";
-document.getElementById("plans").value="10";
-document.getElementById("minutes").value="60 นาที";
-document.getElementById("method").value="pe5";
-
-document.getElementById("conditions").value=
-`ใช้ภาษาไทยทางการ
-เหมาะสมกับผู้เรียนระดับประถมศึกษาปีที่ 6
-กิจกรรมต้องปลอดภัยและเหมาะสมกับวัย
-กิจกรรมแต่ละแผนต้องใช้เวลา 60 นาที
-เรียงลำดับทักษะจากพื้นฐานไปสู่การเล่นจริง
-รายละเอียดครบถ้วน
-สามารถนำไปใช้เป็นเอกสารประกอบการสอนและส่งงานทางวิชาการได้
-จัดหัวข้ออย่างเป็นระบบ`;
-
-}
-
-
-function clearData(){
-
-document.querySelectorAll("input").forEach(x=>{
-
-if(x.type!=="checkbox")
-x.value="";
+        }
+    );
 
 });
-
-document.getElementById("conditions").value="";
-
-document.getElementById("result").style.display="none";
-
-}
 
 </script>
 
